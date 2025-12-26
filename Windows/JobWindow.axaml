@@ -1,0 +1,30 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" Width="450" Height="550"
+        x:Class="TodoList.Windows.JobWindow"
+        Title="JobWindow">
+        <StackPanel Orientation="Vertical">
+          <StackPanel Orientation="Horizontal">
+            <Label Content="Title"/>
+            <TextBox x:Name="tbTitle" Height="20" Width="350"/>
+          </StackPanel>
+          <StackPanel Orientation="Horizontal">
+            <Label Content="Task"/>
+            <TextBox x:Name="tbTask" Height="20" Width="312"/>
+            <Button x:Name="btnAddTask" Content="Add Task" Height="20" Width="100" Padding="0" Click="btnAddTask_Clicked"/>
+          </StackPanel>
+          <Grid ColumnDefinitions="350,100">
+            <ListBox x:Name="lbTasks" Height="450" Width="350" Grid.Column="0"/>
+            <Grid RowDefinitions="30,30,390" Grid.Column="1">
+              <Button x:Name="btnEditTask" Content="Edit" Height="20" Width="100" Grid.Row="0" Padding="0" Click="btnEditTask_Clicked"/>
+              <Button x:Name="btnDeleteTask" Content="Delete" Height="20" Width="100" Grid.Row="1" Padding="0" Click="btnDeleteTask_Clicked"/>
+            </Grid>
+          </Grid>
+          <StackPanel Orientation="Horizontal">
+            <Button x:Name="btnCreateJob" Content="Create" Height="20" Width="100" Padding="0" Click="btnCreateJob_Clicked"/>
+            <Button x:Name="btnCancelJob" Content="Cancel" Height="20" Width="100" Padding="0" Click="btnCancel_Clicked"/>
+          </StackPanel>
+        </StackPanel>
+</Window>

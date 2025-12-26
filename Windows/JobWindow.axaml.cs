@@ -80,9 +80,10 @@ public partial class JobWindow : Window
     private void CompileTasks()
     {
         List<string> tasks = new List<string>();
+        
         foreach (ListBoxItem? item in lbTasks.Items)
         {
-            tasks.Add(item.ToString());
+            tasks.Add(item?.ToString() ?? string.Empty);
         }
         _job.Tasks = tasks;
     }

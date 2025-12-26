@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Avalonia;
@@ -11,15 +12,17 @@ namespace TodoList.Windows;
 public partial class JobWindow : Window
 {
     private Job _job = new Job();
+    private Sql _sql = new Sql();
     public JobWindow()
     {
         InitializeComponent();
     }
     
-    public JobWindow(Job job, string mode)
+    public JobWindow(Job job, Sql sql, string mode)
     {
         InitializeComponent();
         _job = job;
+        _sql = sql;
         if (mode != "New")
         {
             EditMode();
@@ -75,22 +78,40 @@ public partial class JobWindow : Window
         {
             _job.Title = tbTitle.Text;
             CompileTasks();
+            SetJobID();
+            CreateJob();
         }
     }
     private void CompileTasks()
     {
         List<string> tasks = new List<string>();
         
-        foreach (ListBoxItem? item in lbTasks.Items)
+        foreach (var item in lbTasks.Items)
         {
             tasks.Add(item?.ToString() ?? string.Empty);
         }
-        _job.Tasks = tasks;
+        string tasksString = string.Empty;
+        foreach (string s in tasks)
+        {
+            tasksString = tasksString + s + "*S*";
+        }
+        _job.Tasks = tasksString;
+    }
+    private void SetJobID()
+    {
+        _job.id = _sql.CountJobs() + 1;
     }
     private void CreateJob()
     {
-        //add job to db
-        //close window
+        try
+        {
+            _sql.AddJob(_job);
+            this.Close();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.ToString());
+        }
     }
     private void btnSaveJob_Clicked(object? sender, RoutedEventArgs e)
     {

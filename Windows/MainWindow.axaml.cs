@@ -12,6 +12,7 @@ public partial class MainWindow : Window
 {
     private Sql _sql = new Sql();
     private Job _job = new Job();
+    private ListBox? _jobsListBox = new ListBox();
 
     public MainWindow()
     {
@@ -25,6 +26,7 @@ public partial class MainWindow : Window
         WindowSetup();
         GenerateMainWindowUi windowUi = new GenerateMainWindowUi();
         windowUi.Create(this);
+        _jobsListBox = grid.Children.OfType<ListBox>().FirstOrDefault(lb => lb.Name == "lbJobs");
         PopulateJobsListBox();
     }
     private void WindowSetup()
@@ -37,27 +39,20 @@ public partial class MainWindow : Window
         this.Width = wp.Width;
         this.Height = wp.Height;
     }
+    
     private void PopulateJobsListBox()
     {
-        Console.WriteLine("Populating Jobs");
-        ListBox? jobsListBox = grid.Children.OfType<ListBox>().FirstOrDefault(lb => lb.Name == "lbJobs");
-        jobsListBox?.Items.Clear();
+        _jobsListBox?.Items.Clear();
         
         GenerateJobListBoxItem jlbi = new GenerateJobListBoxItem();
         List<Job> jobs = _sql.GetJobs();
         foreach (Job job in jobs)
         {
-            jobsListBox?.Items.Add(jlbi.Create(job, jobsListBox));
+            _jobsListBox?.Items.Add(jlbi.Create(job, _jobsListBox));
         }
     }
-    public void ListBoxSelectionChanged(object? sender, RoutedEventArgs e)
-    {
-        if (sender is ListBox lb && lb.SelectedItem is ListBoxItem lbi)
-        {
-            Console.WriteLine(lbi.Tag?.ToString());
-        }
-    }
-    public void btnTest_Clicked(object? sender, RoutedEventArgs e)
+    
+    public void btnCreateNewJob_Clicked(object? sender, RoutedEventArgs e)
     {
         JobWindow jobWindow = new JobWindow(_job, _sql, "New");
         jobWindow.Show();
@@ -65,8 +60,7 @@ public partial class MainWindow : Window
 
     public async void btnEditJob_Clicked(object? sender, RoutedEventArgs e)
     {
-        var listBox = grid.Children.OfType<ListBox>().FirstOrDefault(lb => lb.Name == "lbJobs");
-        if (listBox?.SelectedItem is ListBoxItem lbi && lbi.Tag != null)
+        if (_jobsListBox?.SelectedItem is ListBoxItem lbi && lbi.Tag != null)
         {
             _job = _sql.GetJob(Convert.ToInt32(lbi.Tag));
             JobWindow jobWindow = new JobWindow(_job, _sql, "Edit");
@@ -77,8 +71,7 @@ public partial class MainWindow : Window
 
     public void btnDeleteJob_Clicked(object? sender, RoutedEventArgs e)
     {
-        var listBox = grid.Children.OfType<ListBox>().FirstOrDefault(lb => lb.Name == "lbJobs");
-        if (listBox?.SelectedItem is ListBoxItem lbi && lbi.Tag != null)
+        if (_jobsListBox?.SelectedItem is ListBoxItem lbi && lbi.Tag != null)
         {
             _sql.DeleteJob(Convert.ToInt32(lbi.Tag));
             PopulateJobsListBox();

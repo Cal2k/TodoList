@@ -13,14 +13,13 @@ public class Sql
     private string _filePath = string.Empty;
     private string _dbPath = string.Empty;
 
-
+//DATABASE STARTUP CONFIG
     public void Configure()
     {
         CreateDbPath();
         CreateDbConnection();
         CheckDatabase();
     }
-
     private void CreateDbPath()
     {
         var folder = Environment.SpecialFolder.MyDocuments;

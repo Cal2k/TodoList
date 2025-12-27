@@ -20,16 +20,22 @@ public partial class MainWindow : Window
     private void StartUp()
     {
         _sql.Configure();
+        WindowSetup();
+        GenerateMainWindowUi windowUi = new GenerateMainWindowUi();
+        windowUi.Create(this);
+    }
+    private void WindowSetup()
+    {
         WindowPosition wp = new WindowPosition();
-        var Screen = Screens;
         WindowSize ws = new WindowSize();
+        var Screen = Screens;
         wp = ws.Calculate(Screen);
         Position = new Avalonia.PixelPoint(wp.PosX, wp.PosY);
         this.Width = wp.Width;
         this.Height = wp.Height;
     }
 
-    private void btnTest_Clicked(object sender, RoutedEventArgs e)
+    public void btnTest_Clicked(object? sender, RoutedEventArgs e)
     {
         JobWindow jobWindow = new JobWindow(_job, _sql, "New");
         jobWindow.Show();

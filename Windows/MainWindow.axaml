@@ -6,7 +6,5 @@
         x:Class="TodoList.MainWindow" WindowStartupLocation="Manual"
         Title="TodoList">
         
-        <Grid>
-            <Button Content="test" Width="100" Height="20" Padding="0" Click="btnTest_Clicked"/>
-        </Grid>
+        <Grid x:Name="grid" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,0,0,0"/>
 </Window>

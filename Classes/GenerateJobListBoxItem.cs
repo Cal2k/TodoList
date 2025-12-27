@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Avalonia.Controls;
+using Avalonia.Media;
 
 namespace TodoList.Classes;
 
@@ -13,14 +14,15 @@ public class GenerateJobListBoxItem
         _job = job;
         _lb = jobsListBox;
         ListBoxItem lbi = new ListBoxItem();
+        lbi.Tag = _job.id;
 
         Grid g = grid();
         g.Children.Add(label());
         g.Children.Add(listBox(g));
+
         lbi.Content = g;
-        lbi.Height = g.Height + 20;
-            Console.WriteLine("ListboxItem Height: " + lbi.Height.ToString());
-            Console.WriteLine("Grid Height: " + g.Height.ToString());
+        lbi.Height = g.Height +20;
+        lbi.BorderBrush = Brushes.Gray;     //Remove after testing
         return lbi;        
     }
 

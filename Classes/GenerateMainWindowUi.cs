@@ -11,6 +11,7 @@ public class GenerateMainWindowUi
         _window = window;
         _window.grid.Children.Add(CreateMenu());
         _window.grid.Children.Add(CreateListbox());
+        _window.grid.Children.Add(CreateStackPanel());
     }
 
     private Menu CreateMenu()
@@ -33,6 +34,14 @@ public class GenerateMainWindowUi
         return menu;
     }
 
+    private StackPanel CreateStackPanel()
+    {
+        StackPanel sp = new StackPanel();
+        sp.Orientation = Avalonia.Layout.Orientation.Horizontal;
+        sp.Children.Add(CreateEditButton());
+        sp.Children.Add(CreateDeleteButton());
+        return sp;
+    }
     private ListBox CreateListbox()
     {
         ListBox listBox = new ListBox();
@@ -44,7 +53,34 @@ public class GenerateMainWindowUi
             listBox.HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Left;
             listBox.VerticalAlignment = Avalonia.Layout.VerticalAlignment.Top;
             listBox.Margin = new Avalonia.Thickness(0,30,0,0);
+            listBox.SelectionChanged += _window.ListBoxSelectionChanged;
         }
         return listBox;
+    }
+
+    private Button CreateDeleteButton()
+    {
+        Button btn = new Button();
+        btn.Content = "Delete";
+        btn.Width = 100;
+        btn.Height = 20;
+        if (_window != null)
+        {
+            btn.Click += _window.btnDeleteJob_Clicked;
+        }
+        return btn;
+    }
+
+    private Button CreateEditButton()
+    {
+        Button btn = new Button();
+        btn.Content = "Edit";
+        btn.Width = 100;
+        btn.Height = 20;
+        if (_window != null)
+        {
+            btn.Click += _window.btnEditJob_Clicked;
+        }
+        return btn;
     }
 }

@@ -13,6 +13,7 @@ public partial class JobWindow : Window
 {
     private Job _job = new Job();
     private Sql _sql = new Sql();
+    private int _currentTaskId;
     public JobWindow()
     {
         InitializeComponent();
@@ -34,6 +35,12 @@ public partial class JobWindow : Window
         btnCreateJob.Content = "Save";
         btnCreateJob.Click -= btnCreateJob_Clicked;
         btnCreateJob.Click += btnSaveJob_Clicked;
+        tbTitle.Text = _job.Title;
+        string[] splitTasks = _job.Tasks.Split("*S*");
+        foreach (string s in splitTasks)
+        {
+            lbTasks.Items.Add(s);
+        }
     }
 
     private void btnAddTask_Clicked(object? sender, RoutedEventArgs e)
@@ -48,15 +55,15 @@ public partial class JobWindow : Window
         btnAddTask.Click -= btnSaveTask_Clicked;
         btnAddTask.Click += btnAddTask_Clicked;
         btnAddTask.Content = "Add";
-        //remove old item from list
-        //insert update item into list at same index
-
+        lbTasks.Items.RemoveAt(_currentTaskId);
+        lbTasks.Items.Insert(_currentTaskId, tbTask.Text);
     }
 
     private void btnEditTask_Clicked(object sender, RoutedEventArgs e)
     {
         if (lbTasks.SelectedItem != null)
         {
+            _currentTaskId = lbTasks.SelectedIndex;
             tbTask.Text = lbTasks.SelectedItem.ToString();
             btnAddTask.Click -= btnAddTask_Clicked;
             btnAddTask.Content = "Save";
@@ -115,7 +122,13 @@ public partial class JobWindow : Window
     }
     private void btnSaveJob_Clicked(object? sender, RoutedEventArgs e)
     {
-        //Replacement button click function for when using the window to edit a job   
+        if (tbTitle.Text != null)
+        {
+            _job.Title = tbTitle.Text;
+        }
+        CompileTasks();
+        _sql.UpdateJob(_job);
+        this.Close();
     }
 
     private void btnCancel_Clicked(object sender, RoutedEventArgs e)

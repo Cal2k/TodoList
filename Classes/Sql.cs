@@ -122,4 +122,64 @@ public class Sql
         }
         return jobs;
     }
+
+    public Job GetJob(int id)
+    {
+        Job job = new Job();
+        string query = "SELECT * FROM jobs WHERE id = " + id;
+        try
+        {
+            _con.Open();
+            _cmd = new SqliteCommand(query, _con);
+            _dr = _cmd.ExecuteReader();
+            while (_dr.Read())
+            {
+                    job.id = _dr.GetInt32(0);
+                    job.Title = _dr.GetString(1);
+                    job.Tasks = _dr.GetString(2);
+            }
+            _con.Close();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.ToString());
+        }
+        return job;
+
+    }
+
+    public void DeleteJob(int id)
+    {
+        string query = "DELETE FROM jobs WHERE id = " + id;
+        try
+        {
+            _con.Open();
+            _cmd = new SqliteCommand(query, _con);
+            _cmd.ExecuteNonQuery();
+            _con.Close();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.ToString());
+        }
+    }
+
+    public void UpdateJob(Job job)
+    {
+        string query = "UPDATE jobs SET title = @Title, tasks = @Tasks WHERE id = @Id";
+        try
+        {
+            _con.Open();
+            _cmd = new SqliteCommand(query, _con);
+            _cmd.Parameters.AddWithValue("@Title", job.Title);
+            _cmd.Parameters.AddWithValue("@Tasks", job.Tasks);
+            _cmd.Parameters.AddWithValue("@Id", job.id);
+            _cmd.ExecuteNonQuery();
+            _con.Close();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.ToString());
+        }
+    }
 }

@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using TodoList.Classes;
@@ -22,6 +25,7 @@ public partial class MainWindow : Window
         WindowSetup();
         GenerateMainWindowUi windowUi = new GenerateMainWindowUi();
         windowUi.Create(this);
+        PopulateJobsListBox();
     }
     private void WindowSetup()
     {
@@ -32,6 +36,17 @@ public partial class MainWindow : Window
         Position = new Avalonia.PixelPoint(wp.PosX, wp.PosY);
         this.Width = wp.Width;
         this.Height = wp.Height;
+    }
+    private void PopulateJobsListBox()
+    {
+        ListBox? jobsListBox = grid.Children.OfType<ListBox>().FirstOrDefault(lb => lb.Name == "lbJobs");
+        
+        GenerateJobListBoxItem jlbi = new GenerateJobListBoxItem();
+        List<Job> jobs = _sql.GetJobs();
+        foreach (Job job in jobs)
+        {
+            jobsListBox?.Items.Add(jlbi.Create(job, jobsListBox));
+        }
     }
 
     public void btnTest_Clicked(object? sender, RoutedEventArgs e)

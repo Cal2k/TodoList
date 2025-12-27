@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using Microsoft.Data.Sqlite;
 namespace TodoList.Classes;
@@ -92,5 +93,33 @@ public class Sql
             Console.WriteLine(ex.ToString());
         }
             return count;
+    }
+
+    public List<Job> GetJobs()
+    {
+        List<Job> jobs = new List<Job>();
+        string query = "SELECT id, title, tasks FROM jobs";
+        try
+        {
+            _con.Open();
+            _cmd = new SqliteCommand(query, _con);
+            _dr = _cmd.ExecuteReader();
+            while (_dr.Read())
+            {
+                Job job = new Job
+                {
+                    id = _dr.GetInt32(0),
+                    Title = _dr.GetString(1),
+                    Tasks = _dr.GetString(2)
+                };
+                jobs.Add(job);
+            }
+            _con.Close();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.ToString());
+        }
+        return jobs;
     }
 }

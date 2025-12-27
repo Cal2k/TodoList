@@ -1,6 +1,5 @@
 using Avalonia.Controls;
 using Avalonia.Interactivity;
-using Avalonia.Platform;
 using TodoList.Classes;
 using TodoList.Windows;
 

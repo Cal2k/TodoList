@@ -1,10 +1,7 @@
 using System;
 using System.Collections.Generic;
-using System.Threading.Tasks;
-using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
-using Avalonia.Markup.Xaml;
 using TodoList.Classes;
 
 namespace TodoList.Windows;
@@ -43,9 +40,10 @@ public partial class JobWindow : Window
         }
     }
 
+//TASK BUTTON CLICKS
     private void btnAddTask_Clicked(object? sender, RoutedEventArgs e)
     {
-        if (tbTask.Text != null && tbTask.Text.Length > 0)
+        if (!string.IsNullOrWhiteSpace(tbTask.Text))
         {
             lbTasks.Items.Add(tbTask.Text);
         }
@@ -58,7 +56,6 @@ public partial class JobWindow : Window
         lbTasks.Items.RemoveAt(_currentTaskId);
         lbTasks.Items.Insert(_currentTaskId, tbTask.Text);
     }
-
     private void btnEditTask_Clicked(object sender, RoutedEventArgs e)
     {
         if (lbTasks.SelectedItem != null)
@@ -70,8 +67,6 @@ public partial class JobWindow : Window
             btnAddTask.Click += btnSaveTask_Clicked;
         }
     }
-
-
     private void btnDeleteTask_Clicked(object sender, RoutedEventArgs e)
     {
         if (lbTasks.SelectedItem != null)
@@ -79,16 +74,38 @@ public partial class JobWindow : Window
             lbTasks.Items.Remove(lbTasks.SelectedItem);
         }
     }
+    
+//JOB BUTTON CLICKS
     private void btnCreateJob_Clicked(object? sender, RoutedEventArgs e)
     {
-        if (tbTitle.Text != null && tbTitle.Text.Length > 0)
+        if (!string.IsNullOrWhiteSpace(tbTitle.Text))
         {
             _job.Title = tbTitle.Text;
             CompileTasks();
-            SetJobID();
-            CreateJob();
+            _job.id = _sql.CountJobs() + 1;
+            try
+            {
+                _sql.AddJob(_job);
+                this.Close();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.ToString());
+            }
         }
     }
+    private void btnSaveJob_Clicked(object? sender, RoutedEventArgs e)
+    {
+        if (!string.IsNullOrWhiteSpace(tbTitle.Text) && tbTitle.Text != _job.Title)
+        {
+            _job.Title = tbTitle.Text;
+        }
+        CompileTasks();
+        _sql.UpdateJob(_job);
+        this.Close();
+    }    
+    
+    
     private void CompileTasks()
     {
         List<string> tasks = new List<string>();
@@ -103,32 +120,6 @@ public partial class JobWindow : Window
             tasksString = tasksString + s + "*S*";
         }
         _job.Tasks = tasksString;
-    }
-    private void SetJobID()
-    {
-        _job.id = _sql.CountJobs() + 1;
-    }
-    private void CreateJob()
-    {
-        try
-        {
-            _sql.AddJob(_job);
-            this.Close();
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine(ex.ToString());
-        }
-    }
-    private void btnSaveJob_Clicked(object? sender, RoutedEventArgs e)
-    {
-        if (tbTitle.Text != null)
-        {
-            _job.Title = tbTitle.Text;
-        }
-        CompileTasks();
-        _sql.UpdateJob(_job);
-        this.Close();
     }
 
     private void btnCancel_Clicked(object sender, RoutedEventArgs e)

@@ -27,7 +27,7 @@ public class GenerateMainWindowUi
 
             MenuItem newJob = new MenuItem();
             newJob.Header = "Create New Job";
-            newJob.Click += _window.btnTest_Clicked;
+            newJob.Click += _window.btnCreateNewJob_Clicked;
 
             menu.Items.Add(newJob);
         }
@@ -53,7 +53,6 @@ public class GenerateMainWindowUi
             listBox.HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Left;
             listBox.VerticalAlignment = Avalonia.Layout.VerticalAlignment.Top;
             listBox.Margin = new Avalonia.Thickness(0,30,0,0);
-            listBox.SelectionChanged += _window.ListBoxSelectionChanged;
         }
         return listBox;
     }

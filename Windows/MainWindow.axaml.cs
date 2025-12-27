@@ -1,5 +1,6 @@
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using Avalonia.Platform;
 using TodoList.Classes;
 using TodoList.Windows;
 
@@ -9,10 +10,23 @@ public partial class MainWindow : Window
 {
     private Sql _sql = new Sql();
     private Job _job = new Job();
+
     public MainWindow()
     {
         InitializeComponent();
+        StartUp();
+    }
+
+    private void StartUp()
+    {
         _sql.Configure();
+        WindowPosition wp = new WindowPosition();
+        var Screen = Screens;
+        WindowSize ws = new WindowSize();
+        wp = ws.Calculate(Screen);
+        Position = new Avalonia.PixelPoint(wp.PosX, wp.PosY);
+        this.Width = wp.Width;
+        this.Height = wp.Height;
     }
 
     private void btnTest_Clicked(object sender, RoutedEventArgs e)

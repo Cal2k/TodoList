@@ -48,11 +48,6 @@ public partial class MainWindow : Window
         List<Job> jobs = _sql.GetJobs();
         foreach (Job job in jobs)
         {
-            Console.WriteLine(job.id + ": " + job.Title);
-            foreach (string s in job.Tasks)
-            {
-                Console.WriteLine(s);
-            }
             _jobsListBox?.Items.Add(jlbi.Create(job, this, _jobsListBox));
         }
     }

@@ -36,7 +36,10 @@ public partial class JobWindow : Window
         string[] splitTasks = _job.Tasks.Split("*S*");
         foreach (string s in splitTasks)
         {
-            lbTasks.Items.Add(s);
+            if (!string.IsNullOrWhiteSpace(s))
+            {
+                lbTasks.Items.Add(s);
+            }
         }
     }
 
@@ -93,7 +96,6 @@ public partial class JobWindow : Window
             lbTasks.SelectedIndex = index + 1;
         }        
     }
-   
     private void btnDeleteTask_Clicked(object sender, RoutedEventArgs e)
     {
         if (lbTasks.SelectedItem != null)
@@ -144,7 +146,10 @@ public partial class JobWindow : Window
         string tasksString = string.Empty;
         foreach (string s in tasks)
         {
-            tasksString = tasksString + s + "*S*";
+            if (!string.IsNullOrWhiteSpace(s))
+            {
+                tasksString = tasksString + s + "*S*";
+            }
         }
         _job.Tasks = tasksString;
     }

@@ -22,8 +22,8 @@
             <ListBox x:Name="lbTasks" Height="400" Width="380" Grid.Column="0" HorizontalAlignment="Left" Margin="5,0,0,0"/>
             <Grid RowDefinitions="30,30,30,30,*" Grid.Column="1">
               <Button x:Name="btnEditTask" Content="Edit" Height="20" Width="50" VerticalAlignment="Top" HorizontalContentAlignment="Center" Margin="5,0,0,0" Grid.Row="0" Padding="0" Click="btnEditTask_Clicked"/>
-              <Button x:Name="btnTaskUp" Content="Up" Height="20" Width="50" VerticalAlignment="Top"  HorizontalContentAlignment="Center" Margin="5,0,0,0" Grid.Row="1" Padding="0" Click="btnEditTask_Clicked"/>
-              <Button x:Name="btnTaskDown" Content="Down" Height="20" Width="50" VerticalAlignment="Top"  HorizontalContentAlignment="Center" Margin="5,0,0,0" Grid.Row="2" Padding="0" Click="btnEditTask_Clicked"/>
+              <Button x:Name="btnTaskUp" Content="Up" Height="20" Width="50" VerticalAlignment="Top"  HorizontalContentAlignment="Center" Margin="5,0,0,0" Grid.Row="1" Padding="0" Click="BtnUp_Clicked"/>
+              <Button x:Name="btnTaskDown" Content="Down" Height="20" Width="50" VerticalAlignment="Top"  HorizontalContentAlignment="Center" Margin="5,0,0,0" Grid.Row="2" Padding="0" Click="BtnDown_Clicked"/>
               <Button x:Name="btnDeleteTask" Content="Delete" Height="20" Width="50" VerticalAlignment="Top"  HorizontalContentAlignment="Center" Margin="5,0,0,0" Grid.Row="3" Padding="0" Click="btnDeleteTask_Clicked"/>
             </Grid>
           </Grid>

@@ -69,6 +69,31 @@ public partial class JobWindow : Window
             btnAddTask.Click += btnSaveTask_Clicked;
         }
     }
+    private void BtnUp_Clicked(object sender, RoutedEventArgs e)
+    {
+        int index = lbTasks.SelectedIndex;
+
+        if (index > 0)
+        {
+            var item = lbTasks.Items[index];
+            lbTasks.Items.RemoveAt(index);
+            lbTasks.Items.Insert(index - 1, item);
+            lbTasks.SelectedIndex = index - 1;
+        }
+    }
+    private void BtnDown_Clicked(object sender, RoutedEventArgs e)
+    {
+        int index = lbTasks.SelectedIndex;
+
+        if (index >= 0 && index < lbTasks.Items.Count -1)
+        {
+            var item = lbTasks.Items[index];
+            lbTasks.Items.RemoveAt(index);
+            lbTasks.Items.Insert(index + 1, item);
+            lbTasks.SelectedIndex = index + 1;
+        }        
+    }
+   
     private void btnDeleteTask_Clicked(object sender, RoutedEventArgs e)
     {
         if (lbTasks.SelectedItem != null)

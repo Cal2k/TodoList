@@ -126,9 +126,7 @@ public class GenerateJobListBoxItem
         tasksListBox.VerticalAlignment = Avalonia.Layout.VerticalAlignment.Top;
         tasksListBox.Margin = new Avalonia.Thickness(0,_titleContainer.Height,0,0);
 
-        List<string> tasks = SplitTasks();
-
-        foreach (string task in tasks)
+        foreach (string task in _job.Tasks)
         {
             if (!string.IsNullOrEmpty(task))
             {
@@ -149,15 +147,5 @@ public class GenerateJobListBoxItem
         }
 
         return tasksListBox;
-    }
-    private List<string> SplitTasks()
-    {
-        List<string> tasks = new List<string>();
-        string[] splitTasks = _job.Tasks.Split("*S*");
-        foreach (string s in splitTasks)
-        {
-            tasks.Add(s);
-        }
-        return tasks;
     }
 }

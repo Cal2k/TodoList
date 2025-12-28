@@ -33,8 +33,7 @@ public partial class JobWindow : Window
         btnCreateJob.Click -= btnCreateJob_Clicked;
         btnCreateJob.Click += btnSaveJob_Clicked;
         tbTitle.Text = _job.Title;
-        string[] splitTasks = _job.Tasks.Split("*S*");
-        foreach (string s in splitTasks)
+        foreach (string s in _job.Tasks)
         {
             if (!string.IsNullOrWhiteSpace(s))
             {
@@ -143,15 +142,7 @@ public partial class JobWindow : Window
         {
             tasks.Add(item?.ToString() ?? string.Empty);
         }
-        string tasksString = string.Empty;
-        foreach (string s in tasks)
-        {
-            if (!string.IsNullOrWhiteSpace(s))
-            {
-                tasksString = tasksString + s + "*S*";
-            }
-        }
-        _job.Tasks = tasksString;
+        _job.Tasks = tasks;
     }
 
     private void btnCancel_Clicked(object sender, RoutedEventArgs e)

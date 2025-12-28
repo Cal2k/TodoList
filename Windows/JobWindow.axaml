@@ -2,29 +2,36 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" Width="450" Height="550"
+        mc:Ignorable="d" Width="450" Height="525" WindowStartupLocation="CenterScreen"
         x:Class="TodoList.Windows.JobWindow"
         Title="JobWindow">
         <StackPanel Orientation="Vertical">
+
           <StackPanel Orientation="Horizontal">
-            <Label Content="Title"/>
+            <Label Content="Title" VerticalContentAlignment="Center"/>
             <TextBox x:Name="tbTitle" Height="20" Width="350"/>
           </StackPanel>
-          <StackPanel Orientation="Horizontal">
-            <Label Content="Task"/>
-            <TextBox x:Name="tbTask" Height="20" Width="312"/>
-            <Button x:Name="btnAddTask" Content="Add Task" Height="20" Width="100" Padding="0" Click="btnAddTask_Clicked"/>
+
+          <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+            <Label Content="Task" VerticalContentAlignment="Center"/>
+            <TextBox x:Name="tbTask" Height="20" Width="350"/>
+            <Button x:Name="btnAddTask" Content="Add" Height="20" Width="50" HorizontalContentAlignment="Center" Padding="0" Margin="5,0,0,0" Click="btnAddTask_Clicked"/>
           </StackPanel>
-          <Grid ColumnDefinitions="350,100">
-            <ListBox x:Name="lbTasks" Height="450" Width="350" Grid.Column="0"/>
-            <Grid RowDefinitions="30,30,390" Grid.Column="1">
-              <Button x:Name="btnEditTask" Content="Edit" Height="20" Width="100" Grid.Row="0" Padding="0" Click="btnEditTask_Clicked"/>
-              <Button x:Name="btnDeleteTask" Content="Delete" Height="20" Width="100" Grid.Row="1" Padding="0" Click="btnDeleteTask_Clicked"/>
+
+          <Grid ColumnDefinitions="385,50" Margin="0,10,0,0">
+            <ListBox x:Name="lbTasks" Height="400" Width="380" Grid.Column="0" HorizontalAlignment="Left" Margin="5,0,0,0"/>
+            <Grid RowDefinitions="30,30,30,30,*" Grid.Column="1">
+              <Button x:Name="btnEditTask" Content="Edit" Height="20" Width="50" VerticalAlignment="Top" HorizontalContentAlignment="Center" Margin="5,0,0,0" Grid.Row="0" Padding="0" Click="btnEditTask_Clicked"/>
+              <Button x:Name="btnTaskUp" Content="Up" Height="20" Width="50" VerticalAlignment="Top"  HorizontalContentAlignment="Center" Margin="5,0,0,0" Grid.Row="1" Padding="0" Click="btnEditTask_Clicked"/>
+              <Button x:Name="btnTaskDown" Content="Down" Height="20" Width="50" VerticalAlignment="Top"  HorizontalContentAlignment="Center" Margin="5,0,0,0" Grid.Row="2" Padding="0" Click="btnEditTask_Clicked"/>
+              <Button x:Name="btnDeleteTask" Content="Delete" Height="20" Width="50" VerticalAlignment="Top"  HorizontalContentAlignment="Center" Margin="5,0,0,0" Grid.Row="3" Padding="0" Click="btnDeleteTask_Clicked"/>
             </Grid>
           </Grid>
-          <StackPanel Orientation="Horizontal">
-            <Button x:Name="btnCreateJob" Content="Create" Height="20" Width="100" Padding="0" Click="btnCreateJob_Clicked"/>
-            <Button x:Name="btnCancelJob" Content="Cancel" Height="20" Width="100" Padding="0" Click="btnCancel_Clicked"/>
-          </StackPanel>
+
+          <Grid ColumnDefinitions="*,80,10,80,*" Margin="0,10,0,0">
+            <Button x:Name="btnCreateJob" Content="Create" Height="20" Width="80" Padding="0" Grid.Column="1" HorizontalContentAlignment="Center" Click="btnCreateJob_Clicked"/>
+            <Button x:Name="btnCancelJob" Content="Cancel" Height="20" Width="80" Padding="0" Grid.Column="3" HorizontalContentAlignment="Center" Click="btnCancel_Clicked"/>
+          </Grid>
+
         </StackPanel>
 </Window>

@@ -48,33 +48,39 @@ public partial class MainWindow : Window
         List<Job> jobs = _sql.GetJobs();
         foreach (Job job in jobs)
         {
-            _jobsListBox?.Items.Add(jlbi.Create(job, _jobsListBox));
+            _jobsListBox?.Items.Add(jlbi.Create(job, this, _jobsListBox));
         }
     }
     
-    public void btnCreateNewJob_Clicked(object? sender, RoutedEventArgs e)
+    public async void btnCreateNewJob_Clicked(object? sender, RoutedEventArgs e)
     {
         JobWindow jobWindow = new JobWindow(_job, _sql, "New");
-        jobWindow.Show();
+        await jobWindow.ShowDialog(this);
+        PopulateJobsListBox();
     }
 
     public async void btnEditJob_Clicked(object? sender, RoutedEventArgs e)
     {
-        if (_jobsListBox?.SelectedItem is ListBoxItem lbi && lbi.Tag != null)
+        if (sender is Button btn)
         {
-            _job = _sql.GetJob(Convert.ToInt32(lbi.Tag));
-            JobWindow jobWindow = new JobWindow(_job, _sql, "Edit");
-            await jobWindow.ShowDialog(this);
-            PopulateJobsListBox();
+            if (btn.Tag is Job j)
+            {
+                JobWindow jobWindow = new JobWindow(j, _sql, "Edit");
+                await jobWindow.ShowDialog(this);
+                PopulateJobsListBox();
+            }
         }
     }
 
     public void btnDeleteJob_Clicked(object? sender, RoutedEventArgs e)
     {
-        if (_jobsListBox?.SelectedItem is ListBoxItem lbi && lbi.Tag != null)
+        if (sender is Button btn)
         {
-            _sql.DeleteJob(Convert.ToInt32(lbi.Tag));
-            PopulateJobsListBox();
+            if (btn.Tag is Job j)
+            {
+                _sql.DeleteJob(Convert.ToInt32(j.id));
+                PopulateJobsListBox();
+            }
         }
     }
 }

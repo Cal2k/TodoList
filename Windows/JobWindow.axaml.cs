@@ -46,6 +46,7 @@ public partial class JobWindow : Window
         if (!string.IsNullOrWhiteSpace(tbTask.Text))
         {
             lbTasks.Items.Add(tbTask.Text);
+            tbTask.Text = string.Empty;
         }
     }
     private void btnSaveTask_Clicked(object? sender, RoutedEventArgs e)
@@ -55,6 +56,7 @@ public partial class JobWindow : Window
         btnAddTask.Content = "Add";
         lbTasks.Items.RemoveAt(_currentTaskId);
         lbTasks.Items.Insert(_currentTaskId, tbTask.Text);
+        tbTask.Text = string.Empty;
     }
     private void btnEditTask_Clicked(object sender, RoutedEventArgs e)
     {

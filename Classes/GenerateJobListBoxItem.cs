@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using Avalonia.Controls;
 using Avalonia.Media;
@@ -8,46 +7,124 @@ namespace TodoList.Classes;
 public class GenerateJobListBoxItem
 {
     private Job _job = new Job();
-    private ListBox _lb = new ListBox();
-    public ListBoxItem Create(Job job, ListBox jobsListBox)
+    private MainWindow? _window;
+    private ListBox _listBoxJobs = new ListBox();
+    private Grid _container = new Grid();
+    private Grid _titleContainer = new Grid();
+    private ListBox _tasks = new ListBox();
+
+
+    public ListBoxItem Create(Job job, MainWindow window, ListBox listboxJobs)
     {
         _job = job;
-        _lb = jobsListBox;
+        _window = window;
+        _listBoxJobs = listboxJobs;
         ListBoxItem lbi = new ListBoxItem();
         lbi.Tag = _job.id;
 
-        Grid g = grid();
-        g.Children.Add(label());
-        g.Children.Add(listBox(g));
+        _container = ListboxItemContainer();
+        _titleContainer = TitleContainer();
+        _container.Children.Add(_titleContainer);
+        _tasks = listBox();
+        _container.Children.Add(_tasks);
+        _container.Height = _titleContainer.Height + _tasks.Height;
 
-        lbi.Content = g;
-        lbi.Height = g.Height +20;
-        lbi.BorderBrush = Brushes.Gray;     //Remove after testing
+        lbi.Content = _container;
+        lbi.Height = _container.Height;
         return lbi;        
     }
 
-    private Grid grid()
+    private Grid ListboxItemContainer()
     {
+        //Grid used to contain the listbox item.
+        //Grid height is adjusted to allow for expanding and collasping the listboxitem
         Grid g = new Grid();
-        g.Width = _lb.Width;
+        g.Width = _listBoxJobs.Width;
         g.Height = 20;
         return g;
     }
-    private Label label()
+
+    private Grid TitleContainer()
     {
-        Label l = new Label();
-        l.Content = _job.Title;
-        l.FontSize = 14;
-        return l;
+        //Grid used to contain the title and edit & complete buttons
+        //Grid height is used for the collasped height, height left unset to allow for text wrapping flexability
+        
+        Grid g = new Grid();
+        g.Width = _container!.Width;
+        g.Name = "gridTitleContainer";
+        g.HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Left;
+        g.VerticalAlignment = Avalonia.Layout.VerticalAlignment.Top;
+        g.Margin = new Avalonia.Thickness(0);
+        g.ColumnDefinitions = new ColumnDefinitions("*,50,80");
+        g.Height = 35;
+        var title = Title();
+        Grid.SetColumn(title,0);
+        g.Children.Add(title);
+
+        var edit = EditButton();
+        Grid.SetColumn(edit,1);
+        g.Children.Add(edit);
+        
+        var delete = DeleteButton();
+        Grid.SetColumn(delete,2);
+        g.Children.Add(delete);
+        return g;
     }
-    private ListBox listBox(Grid g)
+    private TextBlock Title()
     {
-        ListBox lb = new ListBox();
-        lb.Width = _lb.Width;
-        lb.Height = 20;
-        lb.HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Left;
-        lb.VerticalAlignment = Avalonia.Layout.VerticalAlignment.Top;
-        lb.Margin = new Avalonia.Thickness(0,30,0,0);
+        TextBlock tb = new TextBlock();
+        tb.Text = _job.Title;
+        tb.FontSize = 14;
+        tb.Width = _titleContainer.Width - 130;
+        tb.TextAlignment = TextAlignment.Left;
+        tb.VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center;
+        tb.Margin = new Avalonia.Thickness(2,0,0,0);
+        tb.Padding = new Avalonia.Thickness(0);
+        tb.TextWrapping = Avalonia.Media.TextWrapping.Wrap;
+        return tb;
+    }
+    private Button EditButton()
+    {
+        Button btn = new Button();
+        btn.Content = "Edit";
+        btn.Width = 40;
+        btn.Height = 20;
+        btn.Click += _window!.btnEditJob_Clicked;
+        btn.Tag = _job;
+        btn.HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center;
+        btn.HorizontalContentAlignment = Avalonia.Layout.HorizontalAlignment.Center;
+        btn.VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center;
+        btn.VerticalContentAlignment = Avalonia.Layout.VerticalAlignment.Center;
+        btn.Padding = new Avalonia.Thickness(0);
+        btn.Margin = new Avalonia.Thickness(0);
+        return btn;
+    }
+    private Button DeleteButton()
+    {
+        Button btn = new Button();
+        btn.Content = "Complete";
+        btn.Width = 70;
+        btn.Height = 20;
+        btn.Click += _window!.btnDeleteJob_Clicked;
+        btn.Tag = _job;
+        btn.HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center;
+        btn.HorizontalContentAlignment = Avalonia.Layout.HorizontalAlignment.Center;
+        btn.VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center;
+        btn.VerticalContentAlignment = Avalonia.Layout.VerticalAlignment.Center;
+        btn.Padding = new Avalonia.Thickness(0);
+        btn.Margin = new Avalonia.Thickness(0);
+        return btn;
+    }
+
+    private ListBox listBox()
+    {
+        ListBox tasksListBox = new ListBox();
+        tasksListBox.Width = _listBoxJobs.Width;
+        tasksListBox.Name = "listboxJobTasks";
+        tasksListBox.Height = 20;
+        tasksListBox.HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Left;
+        tasksListBox.VerticalAlignment = Avalonia.Layout.VerticalAlignment.Top;
+        tasksListBox.Margin = new Avalonia.Thickness(0,_titleContainer.Height,0,0);
 
         List<string> tasks = SplitTasks();
 
@@ -64,15 +141,14 @@ public class GenerateJobListBoxItem
                 text.VerticalContentAlignment = Avalonia.Layout.VerticalAlignment.Top;
                 text.HorizontalContentAlignment = Avalonia.Layout.HorizontalAlignment.Left;
                 text.Padding = new Avalonia.Thickness(0);
+                
                 lbi.Content = text;
-
-                lb.Items.Add(lbi);
-                lb.Height = lb.Height + 20;
-                g.Height = g.Height + 20;
+                tasksListBox.Items.Add(lbi);
+                tasksListBox.Height = tasksListBox.Height + 20;
             }
         }
 
-        return lb;
+        return tasksListBox;
     }
     private List<string> SplitTasks()
     {

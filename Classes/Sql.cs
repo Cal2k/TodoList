@@ -40,8 +40,8 @@ public class Sql
     {
         if (!File.Exists(_filePath))
         {
-            string createJobTabel = "CREATE TABLE jobs (id INTEGER PRIMARY KEY, title TEXT)";
-            string createTaskTabel = "CREATE TABLE tasks (id INTEGER PRIMARY KEY, jobid INTEGER, task TEXT)";
+            string createJobTabel = "CREATE TABLE jobs (id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT)";
+            string createTaskTabel = "CREATE TABLE tasks (id INTEGER PRIMARY KEY AUTOINCREMENT, jobid INTEGER, task TEXT, priority INTEGER, complete INTEGER)";
             try
             {
                 _con.Open();
@@ -62,28 +62,26 @@ public class Sql
 //ADD RECORD TO DB
     public void AddJob(Job job)
     {
-        string InsertJob = "INSERT INTO jobs (id, title) VALUES (@id, @title)";
-        _cmd = new SqliteCommand(InsertJob, _con);
-        _cmd.Parameters.AddWithValue("@id", job.id);
-        _cmd.Parameters.AddWithValue("@title", job.Title);
+        string InsertJob = "INSERT INTO jobs (title) VALUES (@title)";
         try
         {
             _con.Open();
+            _cmd = new SqliteCommand(InsertJob, _con);
+            _cmd.Parameters.AddWithValue("@title", job.Title);
             _cmd.ExecuteNonQuery();
             job.id = GetJobID(job.Title);
-            int taskCount = CountTasks() + 1;
 
-            foreach (string s in job.Tasks)
+            foreach (Task task in job.Tasks)
             {
-                string query = "INSERT INTO tasks (id, jobid, task) VALUES (@id, @jobid, @task)";
+                string query = "INSERT INTO tasks (jobid, task, priority, complete) VALUES (@jobid, @task, @priority, @complete)";
                 _con.Open();
                 _cmd = new SqliteCommand(query, _con);
-                _cmd.Parameters.AddWithValue("@id", taskCount);
                 _cmd.Parameters.AddWithValue("@jobid", job.id);
-                _cmd.Parameters.AddWithValue("@task", s);
+                _cmd.Parameters.AddWithValue("@task", task.task);
+                _cmd.Parameters.AddWithValue("@priority", task.priority);
+                _cmd.Parameters.AddWithValue("@complete", task.complete);
                 _cmd.ExecuteNonQuery();
                 _con.Close();
-                taskCount++;
             }
 
             _con.Close();
@@ -165,7 +163,7 @@ public class Sql
                 {
                     id = _dr.GetInt32(0),
                     Title = _dr.GetString(1),
-                    Tasks = new List<string>()
+                    Tasks = new List<Task>()
                 };
                 jobs.Add(job);
             }
@@ -183,17 +181,39 @@ public class Sql
         return jobs;
     }
 
-    private List<string> GetJobTasks(int id)
+    private List<Task> GetJobTasks(int id)
     {
-        List<string> tasks = new List<string>();
-        string query = "SELECT * FROM tasks WHERE jobid = " + id;
+        List<Task> tasks = new List<Task>();
+        string queryUnComplete = "SELECT * FROM tasks WHERE jobid = @id AND complete = 0";
+        _cmd = new SqliteCommand(queryUnComplete, _con);
+        _cmd.Parameters.AddWithValue("@id", id);
         try
         {
-            _cmd = new SqliteCommand(query, _con);
             _dr = _cmd.ExecuteReader();
             while (_dr.Read())
             {
-                tasks.Add(_dr.GetString(2));
+                Task task = new Task();
+                task.id = _dr.GetInt32(0);
+                task.jobid = _dr.GetInt32(1);
+                task.task = _dr.GetString(2);
+                task.priority = _dr.GetInt32(3);
+                task.complete = _dr.GetInt32(4);
+                tasks.Add(task);
+            }
+
+            string queryComplete = "SELECT * FROM tasks WHERE jobid = @id AND complete = 1";
+            _cmd = new SqliteCommand(queryComplete, _con);
+            _cmd.Parameters.AddWithValue("@id", id);
+            _dr = _cmd.ExecuteReader();
+            while (_dr.Read())
+            {
+                Task task = new Task();
+                task.id = _dr.GetInt32(0);
+                task.jobid = _dr.GetInt32(1);
+                task.task = _dr.GetString(2);
+                task.priority = _dr.GetInt32(3);
+                task.complete = _dr.GetInt32(4);
+                tasks.Add(task);
             }
         }
         catch (Exception ex)
@@ -243,6 +263,23 @@ public class Sql
             Console.WriteLine(ex.ToString());
         }
     }
+    
+    public void DeleteTask(Task task)
+    {
+        string query = "DELETE FROM tasks WHERE id = @id";
+        _cmd = new SqliteCommand(query, _con);
+        _cmd.Parameters.AddWithValue("@id", task.id);
+        try
+        {
+            _con.Open();
+            _cmd.ExecuteNonQuery();
+            _con.Close();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.ToString());
+        }
+    }
 
     public void UpdateJob(Job job)
     {
@@ -260,14 +297,34 @@ public class Sql
             _cmd.Parameters.AddWithValue("@JobID", job.id);
             _cmd.ExecuteNonQuery();
 
-            foreach (string s in job.Tasks)
+            foreach (Task task in job.Tasks)
             {
-                string insertQuery = "INSERT INTO tasks (jobid, task) VALUES (@JobID, @Task)";
+                string insertQuery = "INSERT INTO tasks (jobid, task, priority, complete) VALUES (@JobID, @Task, @Priority, @Complete)";
                 _cmd = new SqliteCommand(insertQuery, _con);
                 _cmd.Parameters.AddWithValue("@JobID", job.id);
-                _cmd.Parameters.AddWithValue("@Task", s);
+                _cmd.Parameters.AddWithValue("@Task", task.task);
+                _cmd.Parameters.AddWithValue("@Priority", task.priority);
+                _cmd.Parameters.AddWithValue("@Complete", task.complete);
                 _cmd.ExecuteNonQuery();
             }
+            _con.Close();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.ToString());
+        }
+    }
+
+    public void UpdateTaskState(Task task)
+    {
+        string query = "UPDATE tasks SET complete = @complete WHERE id = @Id";
+        try
+        {
+            _con.Open();
+            _cmd = new SqliteCommand(query, _con);
+            _cmd.Parameters.AddWithValue("@complete", task.complete);
+            _cmd.Parameters.AddWithValue("@Id", task.id);
+            _cmd.ExecuteNonQuery();
             _con.Close();
         }
         catch (Exception ex)

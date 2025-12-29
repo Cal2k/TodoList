@@ -33,11 +33,12 @@ public partial class JobWindow : Window
         btnCreateJob.Click -= btnCreateJob_Clicked;
         btnCreateJob.Click += btnSaveJob_Clicked;
         tbTitle.Text = _job.Title;
-        foreach (string s in _job.Tasks)
+        foreach (Task task in _job.Tasks)
         {
-            if (!string.IsNullOrWhiteSpace(s))
+            if (!string.IsNullOrWhiteSpace(task.task))
             {
-                lbTasks.Items.Add(s);
+                lbTasks.Items.Add(task.task);
+                //update to generate listbox item
             }
         }
     }
@@ -110,7 +111,7 @@ public partial class JobWindow : Window
         {
             _job.Title = tbTitle.Text;
             CompileTasks();
-            _job.id = _sql.CountJobs() + 1;
+            _job.id = _sql.CountJobs() + 1;     // update to use auto
             try
             {
                 _sql.AddJob(_job);
@@ -136,11 +137,16 @@ public partial class JobWindow : Window
     
     private void CompileTasks()
     {
-        List<string> tasks = new List<string>();
-        
+        List<Task> tasks = new List<Task>();
+        int order = 0;
         foreach (var item in lbTasks.Items)
         {
-            tasks.Add(item?.ToString() ?? string.Empty);
+            Task task = new Task();
+            task.task = item?.ToString() ?? string.Empty;
+            task.priority = order;
+            task.complete = 0;
+            tasks.Add(task);
+            order ++;
         }
         _job.Tasks = tasks;
     }

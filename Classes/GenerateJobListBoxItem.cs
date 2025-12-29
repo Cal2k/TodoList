@@ -7,7 +7,7 @@ namespace TodoList.Classes;
 public class GenerateJobListBoxItem
 {
     private Job _job = new Job();
-    private MainWindow? _window;
+    private MainWindow? _window;    
     private ListBox _listBoxJobs = new ListBox();
     private Grid _container = new Grid();
     private Grid _titleContainer = new Grid();
@@ -121,28 +121,19 @@ public class GenerateJobListBoxItem
         ListBox tasksListBox = new ListBox();
         tasksListBox.Width = _listBoxJobs.Width;
         tasksListBox.Name = "listboxJobTasks";
-        tasksListBox.Height = 20;
+        tasksListBox.Height = 0;
         tasksListBox.HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Left;
         tasksListBox.VerticalAlignment = Avalonia.Layout.VerticalAlignment.Top;
         tasksListBox.Margin = new Avalonia.Thickness(0,_titleContainer.Height,0,0);
 
-        foreach (string task in _job.Tasks)
+        foreach (Task task in _job.Tasks)
         {
-            if (!string.IsNullOrEmpty(task))
+            if (!string.IsNullOrEmpty(task.task))
             {
-                ListBoxItem lbi = new ListBoxItem();
-                lbi.Height = 20;
-
-                Label text = new Label();
-                text.Content = task;
-                text.Height = 20;
-                text.VerticalContentAlignment = Avalonia.Layout.VerticalAlignment.Top;
-                text.HorizontalContentAlignment = Avalonia.Layout.HorizontalAlignment.Left;
-                text.Padding = new Avalonia.Thickness(0);
+                GenerateTaskListboxItem tlbi = new GenerateTaskListboxItem();
                 
-                lbi.Content = text;
-                tasksListBox.Items.Add(lbi);
-                tasksListBox.Height = tasksListBox.Height + 20;
+                tasksListBox.Items.Add(tlbi.Create(task, _window!));
+                tasksListBox.Height = tasksListBox.Height + 40;
             }
         }
 

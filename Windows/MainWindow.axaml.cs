@@ -83,4 +83,32 @@ public partial class MainWindow : Window
             }
         }
     }
+
+    public void CheckBoxChanged(object? sender, RoutedEventArgs e)
+    {
+        if (sender is CheckBox cb && cb.Tag is Task task) 
+        {
+            if (cb.IsChecked == true)
+            {
+                task.complete = 1;
+                _sql.UpdateTaskState(task);
+            }
+            else
+            {
+                task.complete = 0;
+                _sql.UpdateTaskState(task);
+            }
+            PopulateJobsListBox();
+        }
+    }
+
+    public void DeleteTask(object? sender, RoutedEventArgs e)
+    {
+        if (sender is Button btn && btn.Tag is Task task)
+        {
+            _sql.DeleteTask(task);
+            PopulateJobsListBox();
+        }
+    }
+
 }

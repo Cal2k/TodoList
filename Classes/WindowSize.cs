@@ -12,12 +12,12 @@ public class WindowSize
         var screen = screens.Primary;
         if (screen != null)
         {
-            var taskbarSize = 56;
-            wp.Height = screen.Bounds.Height - taskbarSize;
+            var taskbarSize = 40;
+            wp.Height = screen.WorkingArea.Height - taskbarSize;
             var Width = wp.Height * (6.0 / 16.0);
             wp.Width = Convert.ToInt32(Width);
 
-            var windowYoffset = screen.Bounds.Width - Width;
+            var windowYoffset = screen.WorkingArea.Width - Width;
             wp.PosX = Convert.ToInt32(windowYoffset);
             wp.PosY = 0;
         }

@@ -79,6 +79,11 @@ public partial class MainWindow : Window
             if (btn.Tag is Job j)
             {
                 _sql.DeleteJob(Convert.ToInt32(j.id));
+
+                foreach (Task task in j.Tasks)
+                {
+                    _sql.DeleteTask(task);
+                }
                 PopulateJobsListBox();
             }
         }

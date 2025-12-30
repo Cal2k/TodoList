@@ -70,38 +70,6 @@ public partial class MainWindow : Window
         }
     }
 
-    public void MoveJobUp(object? sender, RoutedEventArgs e)
-    {
-        if (_jobsListBox!.SelectedItem != null)
-        {
-            int index = _jobsListBox.SelectedIndex;
-
-            if (index > 0)
-            {
-                var item = _jobsListBox.Items[index];
-                _jobsListBox.Items.RemoveAt(index);
-                _jobsListBox.Items.Insert(index - 1, item);
-                _jobsListBox.SelectedIndex = index - 1;
-            }
-        }
-    }
-
-    public void MoveJobDown(object? sender, RoutedEventArgs e)
-    {
-        if (_jobsListBox!.SelectedItem != null)
-        {
-            int index = _jobsListBox.SelectedIndex;
-
-            if (index >= 0 && index < _jobsListBox.Items.Count -1)
-            {
-                var item = _jobsListBox.Items[index];
-                _jobsListBox.Items.RemoveAt(index);
-                _jobsListBox.Items.Insert(index + 1, item);
-                _jobsListBox.SelectedIndex = index + 1;
-            }  
-        }
-    }
-
     public void Delete(object? sender, RoutedEventArgs e)
     {
         if (sender is Button btn)

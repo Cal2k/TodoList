@@ -4,7 +4,7 @@ using Avalonia.Media;
 
 namespace TodoList.Classes;
 
-public class GenerateJobListBoxItem
+public class JobListBoxItem
 {
     private Job _job = new Job();
     private MainWindow? _window;    
@@ -130,7 +130,7 @@ public class GenerateJobListBoxItem
         {
             if (!string.IsNullOrEmpty(task.task))
             {
-                GenerateTaskListboxItem tlbi = new GenerateTaskListboxItem();
+                TaskListboxItem tlbi = new TaskListboxItem();
                 
                 tasksListBox.Items.Add(tlbi.Create(task, _window!));
                 tasksListBox.Height = tasksListBox.Height + 40;

@@ -24,7 +24,7 @@ public partial class MainWindow : Window
     {
         _sql.Configure();
         ConfigureWindowPosition();
-        GenerateMainWindowUi windowUi = new GenerateMainWindowUi();
+        MainWindowUi windowUi = new MainWindowUi();
         windowUi.Create(this);
         _jobsListBox = grid.Children.OfType<ListBox>().FirstOrDefault(lb => lb.Name == "lbJobs");
         PopulateJobsListBox();
@@ -43,7 +43,7 @@ public partial class MainWindow : Window
     {
         _jobsListBox?.Items.Clear();
         
-        GenerateJobListBoxItem jlbi = new GenerateJobListBoxItem();
+        JobListBoxItem jlbi = new JobListBoxItem();
         List<Job> jobs = _sql.GetJobs();
         foreach (Job job in jobs)
         {
@@ -67,6 +67,38 @@ public partial class MainWindow : Window
                 await jobWindow.ShowDialog(this);
                 PopulateJobsListBox();
             }
+        }
+    }
+
+    public void MoveJobUp(object? sender, RoutedEventArgs e)
+    {
+        if (_jobsListBox!.SelectedItem != null)
+        {
+            int index = _jobsListBox.SelectedIndex;
+
+            if (index > 0)
+            {
+                var item = _jobsListBox.Items[index];
+                _jobsListBox.Items.RemoveAt(index);
+                _jobsListBox.Items.Insert(index - 1, item);
+                _jobsListBox.SelectedIndex = index - 1;
+            }
+        }
+    }
+
+    public void MoveJobDown(object? sender, RoutedEventArgs e)
+    {
+        if (_jobsListBox!.SelectedItem != null)
+        {
+            int index = _jobsListBox.SelectedIndex;
+
+            if (index >= 0 && index < _jobsListBox.Items.Count -1)
+            {
+                var item = _jobsListBox.Items[index];
+                _jobsListBox.Items.RemoveAt(index);
+                _jobsListBox.Items.Insert(index + 1, item);
+                _jobsListBox.SelectedIndex = index + 1;
+            }  
         }
     }
 
@@ -109,6 +141,14 @@ public partial class MainWindow : Window
                 _sql.UpdateTaskState(task);
             }
             PopulateJobsListBox();
+        }
+    }
+
+    public void QuitApplication(object? sender, RoutedEventArgs e)
+    {
+        if (sender is MenuItem)
+        {
+            this.Close();
         }
     }
 }

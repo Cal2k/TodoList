@@ -4,10 +4,10 @@ using Avalonia.Media;
 
 namespace TodoList.Classes;
 
-public class GenerateMainWindowUi
+public class MainWindowUi
 {
     /// <summary>
-    /// GenerateMainWindowUi handels creating the menu and listbox for the MainWindow
+    /// MainWindowUi handels creating the menu and listbox for the MainWindow
     /// </summary>
     private MainWindow? _window;
     public void Create(MainWindow window)
@@ -29,10 +29,20 @@ public class GenerateMainWindowUi
             menu.VerticalAlignment = Avalonia.Layout.VerticalAlignment.Top;
             menu.Margin = new Avalonia.Thickness(0,0,0,0);
 
+            MenuItem file = new MenuItem();
+            file.Header = "File";
+
+            MenuItem close = new MenuItem();
+            close.Header = "Close";
+            close.Click += _window.QuitApplication;
+
+            file.Items.Add(close);
+            
             MenuItem newJob = new MenuItem();
             newJob.Header = "Create New Job";
             newJob.Click += _window.btnCreateNewJob_Clicked;
 
+            menu.Items.Add(file);
             menu.Items.Add(newJob);
         }
         return menu;

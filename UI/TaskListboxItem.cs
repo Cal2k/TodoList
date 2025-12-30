@@ -4,7 +4,7 @@ using Avalonia.Media;
 
 namespace TodoList.Classes;
 
-public class GenerateTaskListboxItem
+public class TaskListboxItem
 {
     private Task _task = new Task();
     private MainWindow? _window;

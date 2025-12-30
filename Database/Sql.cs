@@ -13,14 +13,12 @@ public class Sql
     private string _filePath = string.Empty;
     private string _dbPath = string.Empty;
 
-//DATABASE STARTUP CONFIG
     public void Configure()
     {
-        CreateDbPath();
-        CreateDbConnection();
-        CheckDatabase();
+        DatabaseConnection();
+        CreateDatabaseTabels();
     }
-    private void CreateDbPath()
+    private void DatabaseConnection()
     {
         var folder = Environment.SpecialFolder.MyDocuments;
         string folderPath = Path.Join(Environment.GetFolderPath(folder), "todo");
@@ -31,12 +29,10 @@ public class Sql
         }
         _filePath = Path.Join(folderPath, "todo.db");
         _dbPath = "Data Source=" + _filePath + ";";
-    }
-    private void CreateDbConnection()
-    {
+
         _con = new SqliteConnection(_dbPath);
     }
-    private void CheckDatabase()
+    private void CreateDatabaseTabels()
     {
         if (!File.Exists(_filePath))
         {
@@ -59,7 +55,6 @@ public class Sql
     }
 
 
-//ADD RECORD TO DB
     public void AddJob(Job job)
     {
         string InsertJob = "INSERT INTO jobs (title) VALUES (@title)";
@@ -114,40 +109,7 @@ public class Sql
 
         return id;
     }
-    public int CountJobs()
-    {
-        string CountQuery = "SELECT COUNT(*) FROM jobs";
-        int count = 0;
-        try
-        {
-            _con.Open();
-            _cmd = new SqliteCommand(CountQuery, _con);
-            count = Convert.ToInt32(_cmd.ExecuteScalar());
-            _con.Close();
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine(ex.ToString());
-        }
-            return count;
-    }
-    private int CountTasks()
-    {
-        string CountQuery = "SELECT COUNT(*) FROM tasks";
-        int count = 0;
-        try
-        {
-            _con.Open();
-            _cmd = new SqliteCommand(CountQuery, _con);
-            count = Convert.ToInt32(_cmd.ExecuteScalar());
-            _con.Close();
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine(ex.ToString());
-        }
-            return count;
-    }
+    
     public List<Job> GetJobs()
     {
         List<Job> jobs = new List<Job>();
@@ -223,31 +185,6 @@ public class Sql
         return tasks;
     }
 
-    public Job GetJob(int id)
-    {
-        Job job = new Job();
-        string query = "SELECT * FROM jobs WHERE id = " + id;
-        try
-        {
-            _con.Open();
-            _cmd = new SqliteCommand(query, _con);
-            _dr = _cmd.ExecuteReader();
-            while (_dr.Read())
-            {
-                    job.id = _dr.GetInt32(0);
-                    job.Title = _dr.GetString(1);
-            }
-            job.Tasks = GetJobTasks(job.id);
-            _con.Close();
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine(ex.ToString());
-        }
-        return job;
-
-    }
-
     public void DeleteJob(int id)
     {
         string query = "DELETE FROM jobs WHERE id = " + id;
@@ -263,7 +200,6 @@ public class Sql
             Console.WriteLine(ex.ToString());
         }
     }
-    
     public void DeleteTask(Task task)
     {
         string query = "DELETE FROM tasks WHERE id = @id";
@@ -314,7 +250,6 @@ public class Sql
             Console.WriteLine(ex.ToString());
         }
     }
-
     public void UpdateTaskState(Task task)
     {
         string query = "UPDATE tasks SET complete = @complete WHERE id = @Id";

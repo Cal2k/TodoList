@@ -62,7 +62,7 @@ public class GenerateTaskListboxItem
     {
         Button btn = new Button();
         btn.Tag = _task;
-        btn.Click += _window!.DeleteTask;
+        btn.Click += _window!.Delete;
         btn.Content = "🗑";
         btn.Background = Brushes.Transparent;
         btn.FontSize = 20;

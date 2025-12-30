@@ -23,21 +23,20 @@ public partial class MainWindow : Window
     private void StartUp()
     {
         _sql.Configure();
-        WindowSetup();
+        ConfigureWindowPosition();
         GenerateMainWindowUi windowUi = new GenerateMainWindowUi();
         windowUi.Create(this);
         _jobsListBox = grid.Children.OfType<ListBox>().FirstOrDefault(lb => lb.Name == "lbJobs");
         PopulateJobsListBox();
     }
-    private void WindowSetup()
+    private void ConfigureWindowPosition()
     {
-        WindowPosition wp = new WindowPosition();
-        WindowSize ws = new WindowSize();
+        WindowSize windowSize = new WindowSize();
         var Screen = Screens;
-        wp = ws.Calculate(Screen);
-        Position = new Avalonia.PixelPoint(wp.PosX, wp.PosY);
-        this.Width = wp.Width;
-        this.Height = wp.Height;
+        WindowPosition windowPosition = windowSize.Calculate(Screen);
+        Position = new Avalonia.PixelPoint(windowPosition.PosX, windowPosition.PosY);
+        this.Width = windowPosition.Width;
+        this.Height = windowPosition.Height;
     }
     
     private void PopulateJobsListBox()
@@ -58,7 +57,6 @@ public partial class MainWindow : Window
         await jobWindow.ShowDialog(this);
         PopulateJobsListBox();
     }
-
     public async void btnEditJob_Clicked(object? sender, RoutedEventArgs e)
     {
         if (sender is Button btn)
@@ -72,18 +70,25 @@ public partial class MainWindow : Window
         }
     }
 
-    public void btnDeleteJob_Clicked(object? sender, RoutedEventArgs e)
+    public void Delete(object? sender, RoutedEventArgs e)
     {
         if (sender is Button btn)
         {
-            if (btn.Tag is Job j)
+            if (btn.Tag is Job job)
             {
-                _sql.DeleteJob(Convert.ToInt32(j.id));
+                _sql.DeleteJob(Convert.ToInt32(job.id));
 
-                foreach (Task task in j.Tasks)
+                foreach (Task task in job.Tasks)
                 {
                     _sql.DeleteTask(task);
                 }
+
+                PopulateJobsListBox();
+            }
+
+            if (btn.Tag is Task tsk)
+            {
+                _sql.DeleteTask(tsk);
                 PopulateJobsListBox();
             }
         }
@@ -106,14 +111,4 @@ public partial class MainWindow : Window
             PopulateJobsListBox();
         }
     }
-
-    public void DeleteTask(object? sender, RoutedEventArgs e)
-    {
-        if (sender is Button btn && btn.Tag is Task task)
-        {
-            _sql.DeleteTask(task);
-            PopulateJobsListBox();
-        }
-    }
-
 }

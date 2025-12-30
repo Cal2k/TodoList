@@ -105,7 +105,7 @@ public class GenerateJobListBoxItem
         btn.Content = "Complete";
         btn.Width = 70;
         btn.Height = 20;
-        btn.Click += _window!.btnDeleteJob_Clicked;
+        btn.Click += _window!.Delete;
         btn.Tag = _job;
         btn.HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center;
         btn.HorizontalContentAlignment = Avalonia.Layout.HorizontalAlignment.Center;

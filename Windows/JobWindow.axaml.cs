@@ -38,7 +38,6 @@ public partial class JobWindow : Window
             if (!string.IsNullOrWhiteSpace(task.task))
             {
                 lbTasks.Items.Add(task.task);
-                //update to generate listbox item
             }
         }
     }
@@ -111,7 +110,6 @@ public partial class JobWindow : Window
         {
             _job.Title = tbTitle.Text;
             CompileTasks();
-            _job.id = _sql.CountJobs() + 1;     // update to use auto
             try
             {
                 _sql.AddJob(_job);

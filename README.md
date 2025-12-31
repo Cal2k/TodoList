@@ -11,6 +11,12 @@ TodoList is a lightweight cross-platform application built using C# & .NET 9.0, 
 
 ---
 
+## LICENSE
+
+- This project is licensed under the MIT License – see the LICENSE file for details.
+
+---
+
 ## Features
 
 - Create, edit, and complete a job
